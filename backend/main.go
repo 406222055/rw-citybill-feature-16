@@ -27,44 +27,54 @@ const (
 	StatusCancelled OrderStatus = "cancelled"
 )
 
+type PricingBreakdownItem struct {
+	Name            string `json:"name"`
+	Amount          int    `json:"amount"`
+	UseCustomRule   bool   `json:"useCustomRule"`
+	RuleDescription string `json:"ruleDescription,omitempty"`
+}
+
 type Order struct {
-	ID             string      `json:"id"`
-	OrderNo        string      `json:"orderNo"`
-	CustomerName   string      `json:"customerName"`
-	Origin         string      `json:"origin"`
-	Destination    string      `json:"destination"`
-	VehicleType    string      `json:"vehicleType"`
-	DistanceKM     float64     `json:"distanceKm"`
-	WeightKG       float64     `json:"weightKg"`
-	Urgent         bool        `json:"urgent"`
-	Remark         string      `json:"remark"`
-	BaseFee        int         `json:"baseFee"`
-	DistanceFee    int         `json:"distanceFee"`
-	WeightFee      int         `json:"weightFee"`
-	UrgentFee      int         `json:"urgentFee"`
-	TotalFee       int         `json:"totalFee"`
-	Status         OrderStatus `json:"status"`
-	SettlementID   string      `json:"settlementId,omitempty"`
-	CreatedAt      time.Time   `json:"createdAt"`
-	SettledAt       *time.Time  `json:"settledAt,omitempty"`
-	PaidAt          *time.Time  `json:"paidAt,omitempty"`
-	CancelledAt     *time.Time  `json:"cancelledAt,omitempty"`
-	PaymentMethod   string      `json:"paymentMethod,omitempty"`
-	SettlementRemark string      `json:"settlementRemark,omitempty"`
+	ID                 string                 `json:"id"`
+	OrderNo            string                 `json:"orderNo"`
+	CustomerName       string                 `json:"customerName"`
+	Origin             string                 `json:"origin"`
+	Destination        string                 `json:"destination"`
+	VehicleType        string                 `json:"vehicleType"`
+	DistanceKM         float64                `json:"distanceKm"`
+	WeightKG           float64                `json:"weightKg"`
+	Urgent             bool                   `json:"urgent"`
+	Remark             string                 `json:"remark"`
+	BaseFee            int                    `json:"baseFee"`
+	DistanceFee        int                    `json:"distanceFee"`
+	WeightFee          int                    `json:"weightFee"`
+	UrgentFee          int                    `json:"urgentFee"`
+	TotalFee           int                    `json:"totalFee"`
+	Status             OrderStatus            `json:"status"`
+	SettlementID       string                 `json:"settlementId,omitempty"`
+	CreatedAt          time.Time              `json:"createdAt"`
+	SettledAt          *time.Time             `json:"settledAt,omitempty"`
+	PaidAt             *time.Time             `json:"paidAt,omitempty"`
+	CancelledAt        *time.Time             `json:"cancelledAt,omitempty"`
+	PaymentMethod      string                 `json:"paymentMethod,omitempty"`
+	SettlementRemark   string                 `json:"settlementRemark,omitempty"`
+	PricingRuleID      string                 `json:"pricingRuleId,omitempty"`
+	PricingRuleVersion int                    `json:"pricingRuleVersion,omitempty"`
+	PricingBreakdown   []PricingBreakdownItem `json:"pricingBreakdown,omitempty"`
 }
 
 type Settlement struct {
-	ID            string    `json:"id"`
-	SettlementNo  string    `json:"settlementNo"`
-	OrderID       string    `json:"orderId"`
-	OrderNo       string    `json:"orderNo"`
-	CustomerName  string    `json:"customerName"`
-	ReceivableFee int       `json:"receivableFee"`
-	Status        string    `json:"status"`
-	CreatedAt     time.Time `json:"createdAt"`
+	ID            string     `json:"id"`
+	SettlementNo  string     `json:"settlementNo"`
+	OrderID       string     `json:"orderId"`
+	OrderNo       string     `json:"orderNo"`
+	CustomerName  string     `json:"customerName"`
+	ReceivableFee int        `json:"receivableFee"`
+	Status        string     `json:"status"`
+	CreatedAt     time.Time  `json:"createdAt"`
 	PaidAt        *time.Time `json:"paidAt,omitempty"`
-	PaymentMethod string    `json:"paymentMethod,omitempty"`
-	Remark        string    `json:"remark,omitempty"`
+	PaymentMethod string     `json:"paymentMethod,omitempty"`
+	Remark        string     `json:"remark,omitempty"`
 }
 
 type AuditLog struct {
@@ -75,10 +85,58 @@ type AuditLog struct {
 	CreatedAt time.Time `json:"createdAt"`
 }
 
+type VehicleBaseFee struct {
+	VehicleType string `json:"vehicleType"`
+	BaseFee     int    `json:"baseFee"`
+}
+
+type CustomerPricingRule struct {
+	ID                string           `json:"id"`
+	CustomerName      string           `json:"customerName"`
+	VehicleBaseFees   []VehicleBaseFee `json:"vehicleBaseFees,omitempty"`
+	DistanceUnitPrice *int             `json:"distanceUnitPrice,omitempty"`
+	WeightUnitPrice   *int             `json:"weightUnitPrice,omitempty"`
+	UrgentRate        *float64         `json:"urgentRate,omitempty"`
+	DiscountFactor    *float64         `json:"discountFactor,omitempty"`
+	EffectiveDate     time.Time        `json:"effectiveDate"`
+	ExpiryDate        *time.Time       `json:"expiryDate,omitempty"`
+	Version           int              `json:"version"`
+	IsActive          bool             `json:"isActive"`
+	CreatedAt         time.Time        `json:"createdAt"`
+	UpdatedAt         time.Time        `json:"updatedAt"`
+	CreatedBy         string           `json:"createdBy"`
+	UpdatedBy         string           `json:"updatedBy"`
+	Remark            string           `json:"remark,omitempty"`
+}
+
+type PricingRuleChangeLog struct {
+	ID            string               `json:"id"`
+	RuleID        string               `json:"ruleId"`
+	CustomerName  string               `json:"customerName"`
+	Action        string               `json:"action"`
+	Operator      string               `json:"operator"`
+	OldRule       *CustomerPricingRule `json:"oldRule,omitempty"`
+	NewRule       *CustomerPricingRule `json:"newRule,omitempty"`
+	ChangeSummary string               `json:"changeSummary"`
+	CreatedAt     time.Time            `json:"createdAt"`
+}
+
+type GlobalPricingConfig struct {
+	VehicleBaseFees     []VehicleBaseFee `json:"vehicleBaseFees"`
+	DistanceUnitPrice   int              `json:"distanceUnitPrice"`
+	WeightUnitPrice     int              `json:"weightUnitPrice"`
+	WeightFreeThreshold int              `json:"weightFreeThreshold"`
+	UrgentRate          float64          `json:"urgentRate"`
+	UpdatedAt           time.Time        `json:"updatedAt"`
+}
+
 type StoreData struct {
-	Orders      []Order      `json:"orders"`
-	Settlements []Settlement `json:"settlements"`
-	AuditLogs   []AuditLog   `json:"auditLogs"`
+	Orders                []Order                `json:"orders"`
+	Settlements           []Settlement           `json:"settlements"`
+	AuditLogs             []AuditLog             `json:"auditLogs"`
+	CustomerPricingRules  []CustomerPricingRule  `json:"customerPricingRules"`
+	PricingRuleChangeLogs []PricingRuleChangeLog `json:"pricingRuleChangeLogs"`
+	GlobalPricingConfig   GlobalPricingConfig    `json:"globalPricingConfig"`
 }
 
 type App struct {
@@ -106,6 +164,37 @@ type payRequest struct {
 	PaymentMethod string `json:"paymentMethod"`
 }
 
+type createPricingRuleRequest struct {
+	CustomerName      string           `json:"customerName"`
+	VehicleBaseFees   []VehicleBaseFee `json:"vehicleBaseFees,omitempty"`
+	DistanceUnitPrice *int             `json:"distanceUnitPrice,omitempty"`
+	WeightUnitPrice   *int             `json:"weightUnitPrice,omitempty"`
+	UrgentRate        *float64         `json:"urgentRate,omitempty"`
+	DiscountFactor    *float64         `json:"discountFactor,omitempty"`
+	EffectiveDate     string           `json:"effectiveDate"`
+	ExpiryDate        *string          `json:"expiryDate,omitempty"`
+	Operator          string           `json:"operator"`
+	Remark            string           `json:"remark,omitempty"`
+}
+
+type updatePricingRuleRequest struct {
+	VehicleBaseFees   []VehicleBaseFee `json:"vehicleBaseFees,omitempty"`
+	DistanceUnitPrice *int             `json:"distanceUnitPrice,omitempty"`
+	WeightUnitPrice   *int             `json:"weightUnitPrice,omitempty"`
+	UrgentRate        *float64         `json:"urgentRate,omitempty"`
+	DiscountFactor    *float64         `json:"discountFactor,omitempty"`
+	EffectiveDate     *string          `json:"effectiveDate,omitempty"`
+	ExpiryDate        *string          `json:"expiryDate,omitempty"`
+	IsActive          *bool            `json:"isActive,omitempty"`
+	Operator          string           `json:"operator"`
+	Remark            string           `json:"remark,omitempty"`
+}
+
+type pricingMatchResult struct {
+	Rule    *CustomerPricingRule
+	Matched bool
+}
+
 func main() {
 	dataFile := os.Getenv("CITY_BILLING_DATA")
 	if dataFile == "" {
@@ -123,6 +212,10 @@ func main() {
 	mux.HandleFunc("/api/orders/", app.handleOrderAction)
 	mux.HandleFunc("/api/settlements", app.handleSettlements)
 	mux.HandleFunc("/api/audit-logs", app.handleAuditLogs)
+	mux.HandleFunc("/api/pricing-rules", app.handlePricingRules)
+	mux.HandleFunc("/api/pricing-rules/", app.handlePricingRuleAction)
+	mux.HandleFunc("/api/pricing-rule-change-logs", app.handlePricingRuleChangeLogs)
+	mux.HandleFunc("/api/global-pricing-config", app.handleGlobalPricingConfig)
 
 	exePath, err := os.Executable()
 	if err != nil {
@@ -150,8 +243,22 @@ func (a *App) load() error {
 				newSeedOrder("ORD-20260619-001", "星河便利店", "成都高新区仓", "天府三街门店", "van", 18.4, 320, false, now.Add(-3*time.Hour)),
 				newSeedOrder("ORD-20260619-002", "锦城生鲜", "龙泉分拨中心", "春熙路前置仓", "truck", 31.2, 860, true, now.Add(-90*time.Minute)),
 			},
-			Settlements: []Settlement{},
-			AuditLogs:   []AuditLog{},
+			Settlements:           []Settlement{},
+			AuditLogs:             []AuditLog{},
+			CustomerPricingRules:  []CustomerPricingRule{},
+			PricingRuleChangeLogs: []PricingRuleChangeLog{},
+			GlobalPricingConfig: GlobalPricingConfig{
+				VehicleBaseFees: []VehicleBaseFee{
+					{VehicleType: "bike", BaseFee: 1500},
+					{VehicleType: "van", BaseFee: 2800},
+					{VehicleType: "truck", BaseFee: 4600},
+				},
+				DistanceUnitPrice:   420,
+				WeightUnitPrice:     8,
+				WeightFreeThreshold: 100,
+				UrgentRate:          0.18,
+				UpdatedAt:           now,
+			},
 		}
 		for i := range a.data.Orders {
 			a.data.Orders[i].ID = newID("ord")
@@ -190,6 +297,15 @@ func newSeedOrder(orderNo, customer, origin, destination, vehicle string, distan
 		Remark:       "种子演示数据",
 	}
 	applyPricing(&order)
+	breakdown := []PricingBreakdownItem{
+		{Name: "基础费", Amount: order.BaseFee, UseCustomRule: false},
+		{Name: "里程费", Amount: order.DistanceFee, UseCustomRule: false},
+		{Name: "超重费", Amount: order.WeightFee, UseCustomRule: false},
+	}
+	if order.Urgent {
+		breakdown = append(breakdown, PricingBreakdownItem{Name: "加急费", Amount: order.UrgentFee, UseCustomRule: false})
+	}
+	order.PricingBreakdown = breakdown
 	return order
 }
 
@@ -234,7 +350,8 @@ func (a *App) handleOrders(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case http.MethodGet:
 		a.mu.Lock()
-		orders := append([]Order(nil), a.data.Orders...)
+		orders := make([]Order, 0, len(a.data.Orders))
+		orders = append(orders, a.data.Orders...)
 		a.mu.Unlock()
 		sort.Slice(orders, func(i, j int) bool {
 			return orders[i].CreatedAt.After(orders[j].CreatedAt)
@@ -246,14 +363,19 @@ func (a *App) handleOrders(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusBadRequest, "请求体不是有效 JSON")
 			return
 		}
-		order, err := buildOrder(req)
+		a.mu.Lock()
+		order, err := a.buildOrder(req)
 		if err != nil {
+			a.mu.Unlock()
 			writeError(w, http.StatusBadRequest, err.Error())
 			return
 		}
-		a.mu.Lock()
 		a.data.Orders = append(a.data.Orders, order)
-		a.appendAuditLocked(order.ID, "create", "创建订单并完成自动计费")
+		auditMsg := "创建订单并完成自动计费"
+		if order.PricingRuleID != "" {
+			auditMsg += fmt.Sprintf("（使用客户专属规则 v%d）", order.PricingRuleVersion)
+		}
+		a.appendAuditLocked(order.ID, "create", auditMsg)
 		err = a.saveLocked()
 		a.mu.Unlock()
 		if err != nil {
@@ -412,7 +534,8 @@ func (a *App) handleSettlements(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	a.mu.Lock()
-	settlements := append([]Settlement(nil), a.data.Settlements...)
+	settlements := make([]Settlement, 0, len(a.data.Settlements))
+	settlements = append(settlements, a.data.Settlements...)
 	a.mu.Unlock()
 	sort.Slice(settlements, func(i, j int) bool {
 		return settlements[i].CreatedAt.After(settlements[j].CreatedAt)
@@ -426,7 +549,8 @@ func (a *App) handleAuditLogs(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	a.mu.Lock()
-	logs := append([]AuditLog(nil), a.data.AuditLogs...)
+	logs := make([]AuditLog, 0, len(a.data.AuditLogs))
+	logs = append(logs, a.data.AuditLogs...)
 	a.mu.Unlock()
 	sort.Slice(logs, func(i, j int) bool {
 		return logs[i].CreatedAt.After(logs[j].CreatedAt)
@@ -434,7 +558,418 @@ func (a *App) handleAuditLogs(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, logs)
 }
 
-func buildOrder(req createOrderRequest) (Order, error) {
+func (a *App) handleGlobalPricingConfig(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	a.mu.Lock()
+	config := a.data.GlobalPricingConfig
+	a.mu.Unlock()
+	writeJSON(w, http.StatusOK, config)
+}
+
+func (a *App) handlePricingRules(w http.ResponseWriter, r *http.Request) {
+	switch r.Method {
+	case http.MethodGet:
+		a.mu.Lock()
+		rules := make([]CustomerPricingRule, 0, len(a.data.CustomerPricingRules))
+		rules = append(rules, a.data.CustomerPricingRules...)
+		a.mu.Unlock()
+		sort.Slice(rules, func(i, j int) bool {
+			return rules[i].CreatedAt.After(rules[j].CreatedAt)
+		})
+		writeJSON(w, http.StatusOK, rules)
+	case http.MethodPost:
+		var req createPricingRuleRequest
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeError(w, http.StatusBadRequest, "请求体不是有效 JSON")
+			return
+		}
+		a.mu.Lock()
+		rule, err := a.createPricingRuleLocked(req)
+		if err != nil {
+			a.mu.Unlock()
+			writeError(w, http.StatusBadRequest, err.Error())
+			return
+		}
+		if err := a.saveLocked(); err != nil {
+			a.mu.Unlock()
+			writeError(w, http.StatusInternalServerError, "保存规则失败")
+			return
+		}
+		a.mu.Unlock()
+		writeJSON(w, http.StatusCreated, rule)
+	default:
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
+	}
+}
+
+func (a *App) handlePricingRuleAction(w http.ResponseWriter, r *http.Request) {
+	parts := strings.Split(strings.TrimPrefix(r.URL.Path, "/api/pricing-rules/"), "/")
+	if len(parts) != 1 {
+		writeError(w, http.StatusNotFound, "not found")
+		return
+	}
+	id := parts[0]
+
+	switch r.Method {
+	case http.MethodGet:
+		a.mu.Lock()
+		idx := a.findPricingRuleIndex(id)
+		if idx < 0 {
+			a.mu.Unlock()
+			writeError(w, http.StatusNotFound, "规则不存在")
+			return
+		}
+		rule := a.data.CustomerPricingRules[idx]
+		a.mu.Unlock()
+		writeJSON(w, http.StatusOK, rule)
+	case http.MethodPut:
+		var req updatePricingRuleRequest
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeError(w, http.StatusBadRequest, "请求体不是有效 JSON")
+			return
+		}
+		a.mu.Lock()
+		rule, err := a.updatePricingRuleLocked(id, req)
+		if err != nil {
+			a.mu.Unlock()
+			writeError(w, http.StatusBadRequest, err.Error())
+			return
+		}
+		if err := a.saveLocked(); err != nil {
+			a.mu.Unlock()
+			writeError(w, http.StatusInternalServerError, "保存规则失败")
+			return
+		}
+		a.mu.Unlock()
+		writeJSON(w, http.StatusOK, rule)
+	case http.MethodDelete:
+		a.mu.Lock()
+		err := a.deletePricingRuleLocked(id, r.URL.Query().Get("operator"))
+		if err != nil {
+			a.mu.Unlock()
+			writeError(w, http.StatusBadRequest, err.Error())
+			return
+		}
+		if err := a.saveLocked(); err != nil {
+			a.mu.Unlock()
+			writeError(w, http.StatusInternalServerError, "保存失败")
+			return
+		}
+		a.mu.Unlock()
+		writeJSON(w, http.StatusOK, map[string]string{"message": "删除成功"})
+	default:
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
+	}
+}
+
+func (a *App) handlePricingRuleChangeLogs(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	customerName := r.URL.Query().Get("customerName")
+	ruleID := r.URL.Query().Get("ruleId")
+
+	a.mu.Lock()
+	var logs []PricingRuleChangeLog
+	for _, log := range a.data.PricingRuleChangeLogs {
+		if customerName != "" && log.CustomerName != customerName {
+			continue
+		}
+		if ruleID != "" && log.RuleID != ruleID {
+			continue
+		}
+		logs = append(logs, log)
+	}
+	a.mu.Unlock()
+
+	sort.Slice(logs, func(i, j int) bool {
+		return logs[i].CreatedAt.After(logs[j].CreatedAt)
+	})
+	writeJSON(w, http.StatusOK, logs)
+}
+
+func (a *App) findPricingRuleIndex(id string) int {
+	for i := range a.data.CustomerPricingRules {
+		if a.data.CustomerPricingRules[i].ID == id {
+			return i
+		}
+	}
+	return -1
+}
+
+func deepCopyRule(rule *CustomerPricingRule) *CustomerPricingRule {
+	if rule == nil {
+		return nil
+	}
+	copied := *rule
+	copied.VehicleBaseFees = make([]VehicleBaseFee, len(rule.VehicleBaseFees))
+	copy(copied.VehicleBaseFees, rule.VehicleBaseFees)
+	if rule.DistanceUnitPrice != nil {
+		price := *rule.DistanceUnitPrice
+		copied.DistanceUnitPrice = &price
+	}
+	if rule.WeightUnitPrice != nil {
+		price := *rule.WeightUnitPrice
+		copied.WeightUnitPrice = &price
+	}
+	if rule.UrgentRate != nil {
+		rate := *rule.UrgentRate
+		copied.UrgentRate = &rate
+	}
+	if rule.DiscountFactor != nil {
+		factor := *rule.DiscountFactor
+		copied.DiscountFactor = &factor
+	}
+	if rule.ExpiryDate != nil {
+		expiry := *rule.ExpiryDate
+		copied.ExpiryDate = &expiry
+	}
+	return &copied
+}
+
+func generateChangeSummary(oldRule, newRule *CustomerPricingRule) string {
+	var changes []string
+	if oldRule == nil {
+		return "创建新规则"
+	}
+	if oldRule.CustomerName != newRule.CustomerName {
+		changes = append(changes, fmt.Sprintf("客户: %s → %s", oldRule.CustomerName, newRule.CustomerName))
+	}
+	if len(oldRule.VehicleBaseFees) != len(newRule.VehicleBaseFees) {
+		changes = append(changes, "车型基础价已变更")
+	} else {
+		for i := range oldRule.VehicleBaseFees {
+			if oldRule.VehicleBaseFees[i].VehicleType != newRule.VehicleBaseFees[i].VehicleType ||
+				oldRule.VehicleBaseFees[i].BaseFee != newRule.VehicleBaseFees[i].BaseFee {
+				changes = append(changes, "车型基础价已变更")
+				break
+			}
+		}
+	}
+	if (oldRule.DistanceUnitPrice == nil && newRule.DistanceUnitPrice != nil) ||
+		(oldRule.DistanceUnitPrice != nil && newRule.DistanceUnitPrice == nil) ||
+		(oldRule.DistanceUnitPrice != nil && newRule.DistanceUnitPrice != nil && *oldRule.DistanceUnitPrice != *newRule.DistanceUnitPrice) {
+		changes = append(changes, "里程单价已变更")
+	}
+	if (oldRule.WeightUnitPrice == nil && newRule.WeightUnitPrice != nil) ||
+		(oldRule.WeightUnitPrice != nil && newRule.WeightUnitPrice == nil) ||
+		(oldRule.WeightUnitPrice != nil && newRule.WeightUnitPrice != nil && *oldRule.WeightUnitPrice != *newRule.WeightUnitPrice) {
+		changes = append(changes, "超重单价已变更")
+	}
+	if (oldRule.UrgentRate == nil && newRule.UrgentRate != nil) ||
+		(oldRule.UrgentRate != nil && newRule.UrgentRate == nil) ||
+		(oldRule.UrgentRate != nil && newRule.UrgentRate != nil && *oldRule.UrgentRate != *newRule.UrgentRate) {
+		changes = append(changes, "加急费率已变更")
+	}
+	if (oldRule.DiscountFactor == nil && newRule.DiscountFactor != nil) ||
+		(oldRule.DiscountFactor != nil && newRule.DiscountFactor == nil) ||
+		(oldRule.DiscountFactor != nil && newRule.DiscountFactor != nil && *oldRule.DiscountFactor != *newRule.DiscountFactor) {
+		changes = append(changes, "折扣系数已变更")
+	}
+	if !oldRule.EffectiveDate.Equal(newRule.EffectiveDate) {
+		changes = append(changes, "生效日期已变更")
+	}
+	if (oldRule.ExpiryDate == nil && newRule.ExpiryDate != nil) ||
+		(oldRule.ExpiryDate != nil && newRule.ExpiryDate == nil) ||
+		(oldRule.ExpiryDate != nil && newRule.ExpiryDate != nil && !oldRule.ExpiryDate.Equal(*newRule.ExpiryDate)) {
+		changes = append(changes, "失效日期已变更")
+	}
+	if oldRule.IsActive != newRule.IsActive {
+		if newRule.IsActive {
+			changes = append(changes, "规则已启用")
+		} else {
+			changes = append(changes, "规则已停用")
+		}
+	}
+	if oldRule.Remark != newRule.Remark {
+		changes = append(changes, "备注已变更")
+	}
+	if len(changes) == 0 {
+		return "无实质变更"
+	}
+	return strings.Join(changes, "；")
+}
+
+func (a *App) createPricingRuleLocked(req createPricingRuleRequest) (*CustomerPricingRule, error) {
+	customerName := strings.TrimSpace(req.CustomerName)
+	if customerName == "" {
+		return nil, errors.New("客户名称不能为空")
+	}
+	operator := strings.TrimSpace(req.Operator)
+	if operator == "" {
+		operator = "system"
+	}
+
+	effectiveDate, err := time.ParseInLocation("2006-01-02", req.EffectiveDate, time.Local)
+	if err != nil {
+		return nil, errors.New("生效日期格式错误，应为 YYYY-MM-DD")
+	}
+	effectiveDate = time.Date(effectiveDate.Year(), effectiveDate.Month(), effectiveDate.Day(), 0, 0, 0, 0, time.Local)
+
+	var expiryDate *time.Time
+	if req.ExpiryDate != nil {
+		ed, err := time.ParseInLocation("2006-01-02", *req.ExpiryDate, time.Local)
+		if err != nil {
+			return nil, errors.New("失效日期格式错误，应为 YYYY-MM-DD")
+		}
+		ed = time.Date(ed.Year(), ed.Month(), ed.Day(), 23, 59, 59, 999999999, time.Local)
+		expiryDate = &ed
+		if expiryDate.Before(effectiveDate) {
+			return nil, errors.New("失效日期不能早于生效日期")
+		}
+	}
+
+	now := time.Now()
+	rule := CustomerPricingRule{
+		ID:                newID("pr"),
+		CustomerName:      customerName,
+		VehicleBaseFees:   req.VehicleBaseFees,
+		DistanceUnitPrice: req.DistanceUnitPrice,
+		WeightUnitPrice:   req.WeightUnitPrice,
+		UrgentRate:        req.UrgentRate,
+		DiscountFactor:    req.DiscountFactor,
+		EffectiveDate:     effectiveDate,
+		ExpiryDate:        expiryDate,
+		Version:           1,
+		IsActive:          true,
+		CreatedAt:         now,
+		UpdatedAt:         now,
+		CreatedBy:         operator,
+		UpdatedBy:         operator,
+		Remark:            strings.TrimSpace(req.Remark),
+	}
+
+	a.data.CustomerPricingRules = append(a.data.CustomerPricingRules, rule)
+
+	changeLog := PricingRuleChangeLog{
+		ID:            newID("pcl"),
+		RuleID:        rule.ID,
+		CustomerName:  rule.CustomerName,
+		Action:        "create",
+		Operator:      operator,
+		OldRule:       nil,
+		NewRule:       deepCopyRule(&rule),
+		ChangeSummary: generateChangeSummary(nil, &rule),
+		CreatedAt:     now,
+	}
+	a.data.PricingRuleChangeLogs = append(a.data.PricingRuleChangeLogs, changeLog)
+
+	return &rule, nil
+}
+
+func (a *App) updatePricingRuleLocked(id string, req updatePricingRuleRequest) (*CustomerPricingRule, error) {
+	idx := a.findPricingRuleIndex(id)
+	if idx < 0 {
+		return nil, errors.New("规则不存在")
+	}
+
+	oldRule := deepCopyRule(&a.data.CustomerPricingRules[idx])
+	rule := &a.data.CustomerPricingRules[idx]
+
+	operator := strings.TrimSpace(req.Operator)
+	if operator == "" {
+		operator = "system"
+	}
+
+	if req.VehicleBaseFees != nil {
+		rule.VehicleBaseFees = req.VehicleBaseFees
+	}
+	if req.DistanceUnitPrice != nil {
+		rule.DistanceUnitPrice = req.DistanceUnitPrice
+	}
+	if req.WeightUnitPrice != nil {
+		rule.WeightUnitPrice = req.WeightUnitPrice
+	}
+	if req.UrgentRate != nil {
+		rule.UrgentRate = req.UrgentRate
+	}
+	if req.DiscountFactor != nil {
+		rule.DiscountFactor = req.DiscountFactor
+	}
+	if req.EffectiveDate != nil {
+		ed, err := time.ParseInLocation("2006-01-02", *req.EffectiveDate, time.Local)
+		if err != nil {
+			return nil, errors.New("生效日期格式错误，应为 YYYY-MM-DD")
+		}
+		rule.EffectiveDate = time.Date(ed.Year(), ed.Month(), ed.Day(), 0, 0, 0, 0, time.Local)
+	}
+	if req.ExpiryDate != nil {
+		if *req.ExpiryDate == "" {
+			rule.ExpiryDate = nil
+		} else {
+			ed, err := time.ParseInLocation("2006-01-02", *req.ExpiryDate, time.Local)
+			if err != nil {
+				return nil, errors.New("失效日期格式错误，应为 YYYY-MM-DD")
+			}
+			ed = time.Date(ed.Year(), ed.Month(), ed.Day(), 23, 59, 59, 999999999, time.Local)
+			rule.ExpiryDate = &ed
+			if rule.ExpiryDate.Before(rule.EffectiveDate) {
+				return nil, errors.New("失效日期不能早于生效日期")
+			}
+		}
+	}
+	if req.IsActive != nil {
+		rule.IsActive = *req.IsActive
+	}
+	if req.Remark != "" {
+		rule.Remark = strings.TrimSpace(req.Remark)
+	}
+
+	rule.Version++
+	rule.UpdatedAt = time.Now()
+	rule.UpdatedBy = operator
+
+	changeLog := PricingRuleChangeLog{
+		ID:            newID("pcl"),
+		RuleID:        rule.ID,
+		CustomerName:  rule.CustomerName,
+		Action:        "update",
+		Operator:      operator,
+		OldRule:       oldRule,
+		NewRule:       deepCopyRule(rule),
+		ChangeSummary: generateChangeSummary(oldRule, rule),
+		CreatedAt:     time.Now(),
+	}
+	a.data.PricingRuleChangeLogs = append(a.data.PricingRuleChangeLogs, changeLog)
+
+	return rule, nil
+}
+
+func (a *App) deletePricingRuleLocked(id, operator string) error {
+	idx := a.findPricingRuleIndex(id)
+	if idx < 0 {
+		return errors.New("规则不存在")
+	}
+
+	operator = strings.TrimSpace(operator)
+	if operator == "" {
+		operator = "system"
+	}
+
+	oldRule := deepCopyRule(&a.data.CustomerPricingRules[idx])
+
+	changeLog := PricingRuleChangeLog{
+		ID:            newID("pcl"),
+		RuleID:        oldRule.ID,
+		CustomerName:  oldRule.CustomerName,
+		Action:        "delete",
+		Operator:      operator,
+		OldRule:       oldRule,
+		NewRule:       nil,
+		ChangeSummary: "删除规则",
+		CreatedAt:     time.Now(),
+	}
+	a.data.PricingRuleChangeLogs = append(a.data.PricingRuleChangeLogs, changeLog)
+
+	a.data.CustomerPricingRules = append(a.data.CustomerPricingRules[:idx], a.data.CustomerPricingRules[idx+1:]...)
+	return nil
+}
+
+func (a *App) buildOrder(req createOrderRequest) (Order, error) {
 	req.CustomerName = strings.TrimSpace(req.CustomerName)
 	req.Origin = strings.TrimSpace(req.Origin)
 	req.Destination = strings.TrimSpace(req.Destination)
@@ -451,6 +986,7 @@ func buildOrder(req createOrderRequest) (Order, error) {
 	if req.WeightKG <= 0 {
 		return Order{}, errors.New("货物重量必须大于 0")
 	}
+	now := time.Now()
 	order := Order{
 		ID:           newID("ord"),
 		OrderNo:      nextBizNo("ORD"),
@@ -463,10 +999,159 @@ func buildOrder(req createOrderRequest) (Order, error) {
 		Urgent:       req.Urgent,
 		Remark:       strings.TrimSpace(req.Remark),
 		Status:       StatusDraft,
-		CreatedAt:    time.Now(),
+		CreatedAt:    now,
 	}
-	applyPricing(&order)
+	matchResult := a.matchCustomerPricingRule(req.CustomerName, now)
+	if matchResult.Matched {
+		a.applyPricingWithRule(&order, matchResult.Rule)
+	} else {
+		a.applyPricingWithRule(&order, nil)
+	}
 	return order, nil
+}
+
+func getVehicleBaseFee(vehicleType string, baseFees []VehicleBaseFee, defaultFee int) int {
+	for _, bf := range baseFees {
+		if bf.VehicleType == vehicleType {
+			return bf.BaseFee
+		}
+	}
+	return defaultFee
+}
+
+func (a *App) matchCustomerPricingRule(customerName string, orderTime time.Time) pricingMatchResult {
+	now := orderTime
+	var bestMatch *CustomerPricingRule
+
+	for i := range a.data.CustomerPricingRules {
+		rule := &a.data.CustomerPricingRules[i]
+		if rule.CustomerName != customerName || !rule.IsActive {
+			continue
+		}
+		if rule.EffectiveDate.After(now) {
+			continue
+		}
+		if rule.ExpiryDate != nil && rule.ExpiryDate.Before(now) {
+			continue
+		}
+		if bestMatch == nil || rule.EffectiveDate.After(bestMatch.EffectiveDate) {
+			bestMatch = rule
+		}
+	}
+
+	return pricingMatchResult{
+		Rule:    bestMatch,
+		Matched: bestMatch != nil,
+	}
+}
+
+func (a *App) applyPricingWithRule(order *Order, rule *CustomerPricingRule) {
+	globalConfig := a.data.GlobalPricingConfig
+	defaultBaseFee := getVehicleBaseFee(order.VehicleType, globalConfig.VehicleBaseFees, 2800)
+
+	breakdown := make([]PricingBreakdownItem, 0, 4)
+
+	baseFee := defaultBaseFee
+	baseFeeUseCustom := false
+	baseFeeDesc := ""
+	if rule != nil {
+		customBase := getVehicleBaseFee(order.VehicleType, rule.VehicleBaseFees, 0)
+		if customBase > 0 {
+			baseFee = customBase
+			baseFeeUseCustom = true
+			baseFeeDesc = fmt.Sprintf("客户专属价 ¥%.2f", float64(customBase)/100)
+		}
+	}
+	if order.VehicleType != "bike" && order.VehicleType != "van" && order.VehicleType != "truck" {
+		order.VehicleType = "van"
+	}
+	order.BaseFee = baseFee
+	breakdown = append(breakdown, PricingBreakdownItem{
+		Name:            "基础费",
+		Amount:          baseFee,
+		UseCustomRule:   baseFeeUseCustom,
+		RuleDescription: baseFeeDesc,
+	})
+
+	distanceUnitPrice := globalConfig.DistanceUnitPrice
+	distanceUseCustom := false
+	distanceDesc := ""
+	if rule != nil && rule.DistanceUnitPrice != nil {
+		distanceUnitPrice = *rule.DistanceUnitPrice
+		distanceUseCustom = true
+		distanceDesc = fmt.Sprintf("专属里程单价 ¥%.2f/公里", float64(distanceUnitPrice)/100)
+	}
+	order.DistanceFee = int(math.Round(order.DistanceKM * float64(distanceUnitPrice)))
+	breakdown = append(breakdown, PricingBreakdownItem{
+		Name:            "里程费",
+		Amount:          order.DistanceFee,
+		UseCustomRule:   distanceUseCustom,
+		RuleDescription: distanceDesc,
+	})
+
+	weightUnitPrice := globalConfig.WeightUnitPrice
+	weightFreeThreshold := globalConfig.WeightFreeThreshold
+	weightUseCustom := false
+	weightDesc := ""
+	if rule != nil && rule.WeightUnitPrice != nil {
+		weightUnitPrice = *rule.WeightUnitPrice
+		weightUseCustom = true
+		weightDesc = fmt.Sprintf("专属超重单价 ¥%.2f/kg", float64(weightUnitPrice)/100)
+	}
+	overWeight := math.Max(0, order.WeightKG-float64(weightFreeThreshold))
+	order.WeightFee = int(math.Round(overWeight * float64(weightUnitPrice)))
+	breakdown = append(breakdown, PricingBreakdownItem{
+		Name:            "超重费",
+		Amount:          order.WeightFee,
+		UseCustomRule:   weightUseCustom,
+		RuleDescription: weightDesc,
+	})
+
+	urgentRate := globalConfig.UrgentRate
+	urgentUseCustom := false
+	urgentDesc := ""
+	if rule != nil && rule.UrgentRate != nil {
+		urgentRate = *rule.UrgentRate
+		urgentUseCustom = true
+		urgentDesc = fmt.Sprintf("专属加急费率 %.1f%%", urgentRate*100)
+	}
+	if order.Urgent {
+		order.UrgentFee = int(math.Round(float64(order.BaseFee+order.DistanceFee+order.WeightFee) * urgentRate))
+	} else {
+		order.UrgentFee = 0
+	}
+	if order.Urgent {
+		breakdown = append(breakdown, PricingBreakdownItem{
+			Name:            "加急费",
+			Amount:          order.UrgentFee,
+			UseCustomRule:   urgentUseCustom,
+			RuleDescription: urgentDesc,
+		})
+	}
+
+	subtotal := order.BaseFee + order.DistanceFee + order.WeightFee + order.UrgentFee
+	order.TotalFee = subtotal
+
+	discountUseCustom := false
+	discountDesc := ""
+	if rule != nil && rule.DiscountFactor != nil {
+		originalTotal := subtotal
+		order.TotalFee = int(math.Round(float64(subtotal) * *rule.DiscountFactor))
+		discountUseCustom = true
+		discountDesc = fmt.Sprintf("全单折扣 %.1f折，减免 ¥%.2f", *rule.DiscountFactor*10, float64(originalTotal-order.TotalFee)/100)
+		breakdown = append(breakdown, PricingBreakdownItem{
+			Name:            "折扣调整",
+			Amount:          order.TotalFee - subtotal,
+			UseCustomRule:   discountUseCustom,
+			RuleDescription: discountDesc,
+		})
+	}
+
+	if rule != nil {
+		order.PricingRuleID = rule.ID
+		order.PricingRuleVersion = rule.Version
+	}
+	order.PricingBreakdown = breakdown
 }
 
 func applyPricing(order *Order) {

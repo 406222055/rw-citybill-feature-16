@@ -16,6 +16,7 @@
         <nav>
           <a href="#orders">订单</a>
           <a href="#settlements">结算</a>
+          <a href="#pricing">计费规则</a>
           <a href="#audit">记录</a>
         </nav>
       </aside>
@@ -104,6 +105,32 @@
           </section>
         </section>
 
+        <section id="pricing" class="panel">
+          <div class="panel-head">
+            <h2>客户专属计费规则</h2>
+            <div class="actions">
+              <button id="addPricingRuleBtn" class="secondary">新增规则</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>客户</th>
+                  <th>覆盖项</th>
+                  <th>生效日期</th>
+                  <th>版本</th>
+                  <th>状态</th>
+                  <th>操作人</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="pricingRuleRows"></tbody>
+            </table>
+          </div>
+          <div id="globalPricingInfo" class="global-pricing"></div>
+        </section>
+
         <section class="bottom-grid">
           <section id="settlements" class="panel">
             <div class="panel-head">
@@ -122,6 +149,99 @@
           </section>
         </section>
       </main>
+
+      <div id="pricingRuleModal" class="modal hidden">
+        <div class="modal-content">
+          <div class="modal-head">
+            <h3 id="modalTitle">新增客户专属规则</h3>
+            <button class="close-btn" onclick="closePricingRuleModal()">&times;</button>
+          </div>
+          <form id="pricingRuleForm" class="modal-body">
+            <label>
+              客户名称
+              <input name="customerName" required placeholder="例如：锦城生鲜" />
+            </label>
+            <div class="grid3">
+              <label>
+                电动车基础价(分)
+                <input name="bikeBaseFee" type="number" min="0" placeholder="留空不覆盖" />
+              </label>
+              <label>
+                面包车基础价(分)
+                <input name="vanBaseFee" type="number" min="0" placeholder="留空不覆盖" />
+              </label>
+              <label>
+                厢货基础价(分)
+                <input name="truckBaseFee" type="number" min="0" placeholder="留空不覆盖" />
+              </label>
+            </div>
+            <div class="grid3">
+              <label>
+                里程单价(分/公里)
+                <input name="distanceUnitPrice" type="number" min="0" placeholder="留空不覆盖" />
+              </label>
+              <label>
+                超重单价(分/kg)
+                <input name="weightUnitPrice" type="number" min="0" placeholder="留空不覆盖" />
+              </label>
+              <label>
+                加急费率(%)
+                <input name="urgentRate" type="number" min="0" max="100" step="0.1" placeholder="留空不覆盖" />
+              </label>
+            </div>
+            <label>
+              全单折扣(折，如9折填9)
+              <input name="discountFactor" type="number" min="0" max="10" step="0.1" placeholder="留空不设置" />
+            </label>
+            <div class="grid2">
+              <label>
+                生效日期
+                <input name="effectiveDate" type="date" required />
+              </label>
+              <label>
+                失效日期
+                <input name="expiryDate" type="date" placeholder="留空长期有效" />
+              </label>
+            </div>
+            <label>
+              操作人
+              <input name="operator" required placeholder="您的姓名" value="admin" />
+            </label>
+            <label>
+              备注
+              <textarea name="remark" rows="2" placeholder="合同条款说明等"></textarea>
+            </label>
+            <label class="check">
+              <input name="isActive" type="checkbox" checked />
+              <span>立即启用</span>
+            </label>
+            <div class="modal-actions">
+              <button type="button" class="ghost" onclick="closePricingRuleModal()">取消</button>
+              <button type="submit">保存</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="orderDetailModal" class="modal hidden">
+        <div class="modal-content wide">
+          <div class="modal-head">
+            <h3>订单详情</h3>
+            <button class="close-btn" onclick="closeOrderDetailModal()">&times;</button>
+          </div>
+          <div class="modal-body" id="orderDetailContent"></div>
+        </div>
+      </div>
+
+      <div id="changeLogModal" class="modal hidden">
+        <div class="modal-content wide">
+          <div class="modal-head">
+            <h3>规则变更历史</h3>
+            <button class="close-btn" onclick="closeChangeLogModal()">&times;</button>
+          </div>
+          <div class="modal-body" id="changeLogContent"></div>
+        </div>
+      </div>
     </div>
 
     <script src="./app.js"></script>
