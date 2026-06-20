@@ -237,6 +237,13 @@ func main() {
 		log.Fatalf("resolve executable path: %v", err)
 	}
 	frontendDir := filepath.Clean(filepath.Join(filepath.Dir(exePath), "..", "frontend"))
+	if _, err := os.Stat(filepath.Join(frontendDir, "index.html")); err != nil {
+		cwd, _ := os.Getwd()
+		altDir := filepath.Clean(filepath.Join(cwd, "..", "frontend"))
+		if _, err2 := os.Stat(filepath.Join(altDir, "index.html")); err2 == nil {
+			frontendDir = altDir
+		}
+	}
 	mux.Handle("/", http.FileServer(http.Dir(frontendDir)))
 
 	addr := "127.0.0.1:8327"
@@ -418,6 +425,7 @@ type OrderDetailResponse struct {
 	PricingRuleStatusText string                 `json:"pricingRuleStatusText"`
 	AppliedPricingRule    *CustomerPricingRule   `json:"appliedPricingRule,omitempty"`
 	LatestPricingRule     *CustomerPricingRule   `json:"latestPricingRule,omitempty"`
+	RuleVersionExact      bool                   `json:"ruleVersionExact"`
 }
 
 func (a *App) handleOrderByID(w http.ResponseWriter, r *http.Request) {
@@ -467,7 +475,8 @@ func (a *App) getOrderDetail(w http.ResponseWriter, orderID string) {
 	order := a.data.Orders[idx]
 
 	resp := OrderDetailResponse{
-		Order: order,
+		Order:            order,
+		RuleVersionExact: true,
 	}
 
 	if order.PricingRuleID == "" {
@@ -483,11 +492,22 @@ func (a *App) getOrderDetail(w http.ResponseWriter, orderID string) {
 	if order.PricingRuleSnapshot != nil {
 		appliedRule = snapshotToRule(order.PricingRuleSnapshot)
 		ruleFound = true
-	} else {
+	}
+
+	if !ruleFound {
 		foundRule := a.findPricingRuleVersion(order.PricingRuleID, order.PricingRuleVersion)
 		if foundRule != nil {
 			appliedRule = deepCopyRule(foundRule)
 			ruleFound = true
+		}
+	}
+
+	if !ruleFound {
+		closestRule := a.findClosestPricingRuleVersion(order.PricingRuleID, order.CreatedAt)
+		if closestRule != nil {
+			appliedRule = deepCopyRule(closestRule)
+			ruleFound = true
+			resp.RuleVersionExact = false
 		}
 	}
 
@@ -785,7 +805,7 @@ func (a *App) handlePricingRuleChangeLogs(w http.ResponseWriter, r *http.Request
 	ruleID := r.URL.Query().Get("ruleId")
 
 	a.mu.Lock()
-	var logs []PricingRuleChangeLog
+	logs := make([]PricingRuleChangeLog, 0, len(a.data.PricingRuleChangeLogs))
 	for _, log := range a.data.PricingRuleChangeLogs {
 		if customerName != "" && log.CustomerName != customerName {
 			continue
@@ -818,14 +838,59 @@ func (a *App) findPricingRuleVersion(ruleID string, version int) *CustomerPricin
 		if log.RuleID != ruleID {
 			continue
 		}
-		if log.Action == "create" && log.NewRule != nil && log.NewRule.Version == version {
+		if log.NewRule != nil && log.NewRule.Version == version {
 			return log.NewRule
 		}
-		if log.Action == "update" && log.NewRule != nil && log.NewRule.Version == version {
-			return log.NewRule
+		if log.OldRule != nil && log.OldRule.Version == version {
+			return log.OldRule
 		}
 	}
 	return nil
+}
+
+func (a *App) findClosestPricingRuleVersion(ruleID string, beforeTime time.Time) *CustomerPricingRule {
+	var bestRule *CustomerPricingRule
+	var bestTime time.Time
+
+	var earliestAfterRule *CustomerPricingRule
+	var earliestAfterTime time.Time
+	foundEarliestAfter := false
+
+	for i := range a.data.PricingRuleChangeLogs {
+		log := a.data.PricingRuleChangeLogs[i]
+		if log.RuleID != ruleID {
+			continue
+		}
+
+		if !log.CreatedAt.After(beforeTime) {
+			if log.NewRule != nil {
+				if bestRule == nil || log.CreatedAt.After(bestTime) {
+					bestRule = log.NewRule
+					bestTime = log.CreatedAt
+				}
+			}
+			if log.OldRule != nil {
+				if bestRule == nil || log.CreatedAt.After(bestTime) {
+					bestRule = log.OldRule
+					bestTime = log.CreatedAt
+				}
+			}
+		} else {
+			if log.OldRule != nil {
+				if !foundEarliestAfter || log.CreatedAt.Before(earliestAfterTime) {
+					earliestAfterRule = log.OldRule
+					earliestAfterTime = log.CreatedAt
+					foundEarliestAfter = true
+				}
+			}
+		}
+	}
+
+	if bestRule != nil {
+		return bestRule
+	}
+
+	return earliestAfterRule
 }
 
 func snapshotToRule(snapshot *PricingRuleSnapshot) *CustomerPricingRule {

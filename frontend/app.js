@@ -311,10 +311,14 @@ async function showOrderDetail(orderId) {
 
   if (detail.pricingRuleStatus !== "global" && appliedRule) {
     let versionNote = "";
+    const isApprox = detail.ruleVersionExact === false;
     if (detail.pricingRuleStatus === "updated") {
-      versionNote = `<div class="row"><span class="label">说明：</span><span style="${statusNoteClass}">此为订单创建时使用的 v${appliedRule.version} 版本规则，当前最新版本为 v${latestRule.version}</span></div>`;
+      versionNote = `<div class="row"><span class="label">说明：</span><span style="${statusNoteClass}">此为订单创建时使用的 v${order.pricingRuleVersion} 版本规则，当前最新版本为 v${latestRule.version}</span></div>`;
     } else if (detail.pricingRuleStatus === "deleted") {
-      versionNote = `<div class="row"><span class="label">说明：</span><span style="${statusNoteClass}">此为订单创建时使用的 v${appliedRule.version} 版本规则，该规则已被删除</span></div>`;
+      versionNote = `<div class="row"><span class="label">说明：</span><span style="${statusNoteClass}">此为订单创建时使用的 v${order.pricingRuleVersion} 版本规则，该规则已被删除</span></div>`;
+    }
+    if (isApprox) {
+      versionNote += `<div class="row"><span class="label">提示：</span><span style="color: var(--amber);">精确版本记录缺失，以下内容为同期最接近版本的参考信息</span></div>`;
     }
 
     ruleInfoHtml = `
@@ -326,7 +330,7 @@ async function showOrderDetail(orderId) {
           <span class="${statusBadgeClass}" style="margin-right: 8px;">${escapeHtml(detail.pricingRuleStatusText)}</span>
         </div>
           ${versionNote}
-          <div class="row"><span class="label">版本：</span><span>v${appliedRule.version}</span></div>
+          <div class="row"><span class="label">版本：</span><span>v${order.pricingRuleVersion}</span></div>
           <div class="row"><span class="label">覆盖项：</span><span>${getRuleCoverageSummary(appliedRule)}</span></div>
           <div class="row"><span class="label">生效日期：</span><span>${fmtDate(appliedRule.effectiveDate)} ~ ${appliedRule.expiryDate ? fmtDate(appliedRule.expiryDate) : "长期有效"}</span></div>
           ${
