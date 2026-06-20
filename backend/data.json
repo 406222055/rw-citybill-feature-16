@@ -1,7 +1,7 @@
 {
   "orders": [
     {
-      "id": "ord-07e59e8e4014",
+      "id": "ord-2a879a68cd17",
       "orderNo": "ORD-20260619-001",
       "customerName": "星河便利店",
       "origin": "成都高新区仓",
@@ -16,11 +16,8 @@
       "weightFee": 1760,
       "urgentFee": 0,
       "totalFee": 12288,
-      "status": "settled",
-      "settlementId": "set-c61423616ea8",
-      "createdAt": "2026-06-20T09:43:41.6388895+08:00",
-      "settledAt": "2026-06-20T12:56:39.978324+08:00",
-      "settlementRemark": "??????",
+      "status": "draft",
+      "createdAt": "2026-06-20T11:00:38.3717249+08:00",
       "pricingBreakdown": [
         {
           "name": "基础费",
@@ -40,7 +37,7 @@
       ]
     },
     {
-      "id": "ord-013b496c21d9",
+      "id": "ord-cb37604c4563",
       "orderNo": "ORD-20260619-002",
       "customerName": "锦城生鲜",
       "origin": "龙泉分拨中心",
@@ -56,7 +53,7 @@
       "urgentFee": 4281,
       "totalFee": 28065,
       "status": "draft",
-      "createdAt": "2026-06-20T11:13:41.6388895+08:00",
+      "createdAt": "2026-06-20T12:30:38.3717249+08:00",
       "pricingBreakdown": [
         {
           "name": "基础费",
@@ -81,25 +78,76 @@
       ]
     },
     {
-      "id": "ord-8df645d4d0f2",
-      "orderNo": "ORD-20260620-124951-2000",
+      "id": "ord-6cf87c691114",
+      "orderNo": "ORD-20260620-140108-2000",
       "customerName": "????",
       "origin": "??????",
-      "destination": "??????",
+      "destination": "???",
       "vehicleType": "van",
-      "distanceKm": 12,
-      "weightKg": 180,
+      "distanceKm": 10,
+      "weightKg": 150,
       "urgent": false,
-      "remark": "??????",
-      "baseFee": 2500,
-      "distanceFee": 4560,
-      "weightFee": 640,
+      "remark": "??????v4",
+      "baseFee": 2800,
+      "distanceFee": 4200,
+      "weightFee": 400,
       "urgentFee": 0,
-      "totalFee": 6930,
+      "totalFee": 7400,
       "status": "draft",
-      "createdAt": "2026-06-20T12:49:51.681472+08:00",
-      "pricingRuleId": "pr-f6bf8e205c98",
+      "createdAt": "2026-06-20T14:01:08.538272+08:00",
+      "pricingBreakdown": [
+        {
+          "name": "基础费",
+          "amount": 2800,
+          "useCustomRule": false
+        },
+        {
+          "name": "里程费",
+          "amount": 4200,
+          "useCustomRule": false
+        },
+        {
+          "name": "超重费",
+          "amount": 400,
+          "useCustomRule": false
+        }
+      ]
+    },
+    {
+      "id": "ord-7ec3b87565f7",
+      "orderNo": "ORD-20260620-140213-1300",
+      "customerName": "????",
+      "origin": "??????",
+      "destination": "???",
+      "vehicleType": "van",
+      "distanceKm": 10,
+      "weightKg": 150,
+      "urgent": false,
+      "remark": "????-??v1",
+      "baseFee": 2500,
+      "distanceFee": 4000,
+      "weightFee": 400,
+      "urgentFee": 0,
+      "totalFee": 6210,
+      "status": "draft",
+      "createdAt": "2026-06-20T14:02:13.8951513+08:00",
+      "pricingRuleId": "pr-86afeca06730",
       "pricingRuleVersion": 1,
+      "pricingRuleSnapshot": {
+        "id": "pr-86afeca06730",
+        "customerName": "????",
+        "vehicleBaseFees": [
+          {
+            "vehicleType": "van",
+            "baseFee": 2500
+          }
+        ],
+        "distanceUnitPrice": 400,
+        "discountFactor": 0.9,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 1,
+        "remark": "v1??:9?"
+      },
       "pricingBreakdown": [
         {
           "name": "基础费",
@@ -109,509 +157,981 @@
         },
         {
           "name": "里程费",
-          "amount": 4560,
+          "amount": 4000,
           "useCustomRule": true,
-          "ruleDescription": "专属里程单价 ¥3.80/公里"
+          "ruleDescription": "专属里程单价 ¥4.00/公里"
         },
         {
           "name": "超重费",
-          "amount": 640,
+          "amount": 400,
           "useCustomRule": false
         },
         {
           "name": "折扣调整",
-          "amount": -770,
+          "amount": -690,
           "useCustomRule": true,
-          "ruleDescription": "全单折扣 9.0折，减免 ¥7.70"
+          "ruleDescription": "全单折扣 9.0折，减免 ¥6.90"
         }
       ]
     },
     {
-      "id": "ord-aa64ee517544",
-      "orderNo": "ORD-20260620-125050-9800",
-      "customerName": "????",
-      "origin": "??????",
-      "destination": "????",
-      "vehicleType": "van",
-      "distanceKm": 15,
-      "weightKg": 200,
-      "urgent": false,
-      "remark": "??v2??",
-      "baseFee": 2500,
-      "distanceFee": 5700,
-      "weightFee": 800,
-      "urgentFee": 0,
-      "totalFee": 7920,
-      "status": "draft",
-      "createdAt": "2026-06-20T12:50:50.0100198+08:00",
-      "pricingRuleId": "pr-f6bf8e205c98",
-      "pricingRuleVersion": 2,
-      "pricingBreakdown": [
-        {
-          "name": "基础费",
-          "amount": 2500,
-          "useCustomRule": true,
-          "ruleDescription": "客户专属价 ¥25.00"
-        },
-        {
-          "name": "里程费",
-          "amount": 5700,
-          "useCustomRule": true,
-          "ruleDescription": "专属里程单价 ¥3.80/公里"
-        },
-        {
-          "name": "超重费",
-          "amount": 800,
-          "useCustomRule": false
-        },
-        {
-          "name": "折扣调整",
-          "amount": -1080,
-          "useCustomRule": true,
-          "ruleDescription": "全单折扣 8.8折，减免 ¥10.80"
-        }
-      ]
-    },
-    {
-      "id": "ord-a31b09ce26f5",
-      "orderNo": "ORD-20260620-125317-1400",
-      "customerName": "????",
-      "origin": "??????",
-      "destination": "??????",
-      "vehicleType": "van",
-      "distanceKm": 12,
-      "weightKg": 180,
-      "urgent": false,
-      "remark": "v1????",
-      "baseFee": 2500,
-      "distanceFee": 4560,
-      "weightFee": 640,
-      "urgentFee": 0,
-      "totalFee": 6776,
-      "status": "draft",
-      "createdAt": "2026-06-20T12:53:17.1197414+08:00",
-      "pricingRuleId": "pr-f6bf8e205c98",
-      "pricingRuleVersion": 2,
-      "pricingBreakdown": [
-        {
-          "name": "基础费",
-          "amount": 2500,
-          "useCustomRule": true,
-          "ruleDescription": "客户专属价 ¥25.00"
-        },
-        {
-          "name": "里程费",
-          "amount": 4560,
-          "useCustomRule": true,
-          "ruleDescription": "专属里程单价 ¥3.80/公里"
-        },
-        {
-          "name": "超重费",
-          "amount": 640,
-          "useCustomRule": false
-        },
-        {
-          "name": "折扣调整",
-          "amount": -924,
-          "useCustomRule": true,
-          "ruleDescription": "全单折扣 8.8折，减免 ¥9.24"
-        }
-      ]
-    },
-    {
-      "id": "ord-a720d69468e4",
-      "orderNo": "ORD-20260620-125705-3000",
-      "customerName": "????",
-      "origin": "??????",
-      "destination": "???",
+      "id": "ord-a8a71dfd813a",
+      "orderNo": "ORD-20260620-141509-1700",
+      "customerName": "????A",
+      "origin": "A",
+      "destination": "B",
       "vehicleType": "van",
       "distanceKm": 10,
-      "weightKg": 150,
+      "weightKg": 100,
       "urgent": false,
-      "remark": "????1",
-      "baseFee": 2500,
-      "distanceFee": 3600,
-      "weightFee": 400,
+      "remark": "??1-v1??",
+      "baseFee": 3000,
+      "distanceFee": 5000,
+      "weightFee": 0,
       "urgentFee": 0,
-      "totalFee": 5720,
+      "totalFee": 7600,
       "status": "draft",
-      "createdAt": "2026-06-20T12:57:05.430013+08:00",
-      "pricingRuleId": "pr-f6bf8e205c98",
+      "createdAt": "2026-06-20T14:15:09.9345217+08:00",
+      "pricingRuleId": "pr-eefdebce40e6",
+      "pricingRuleVersion": 1,
+      "pricingRuleSnapshot": {
+        "id": "pr-eefdebce40e6",
+        "customerName": "????A",
+        "vehicleBaseFees": [
+          {
+            "vehicleType": "van",
+            "baseFee": 3000
+          }
+        ],
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.95,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 1,
+        "remark": "???? v1"
+      },
+      "pricingBreakdown": [
+        {
+          "name": "基础费",
+          "amount": 3000,
+          "useCustomRule": true,
+          "ruleDescription": "客户专属价 ¥30.00"
+        },
+        {
+          "name": "里程费",
+          "amount": 5000,
+          "useCustomRule": true,
+          "ruleDescription": "专属里程单价 ¥5.00/公里"
+        },
+        {
+          "name": "超重费",
+          "amount": 0,
+          "useCustomRule": false
+        },
+        {
+          "name": "折扣调整",
+          "amount": -400,
+          "useCustomRule": true,
+          "ruleDescription": "全单折扣 9.5折，减免 ¥4.00"
+        }
+      ]
+    },
+    {
+      "id": "ord-641899ab4499",
+      "orderNo": "ORD-20260620-141509-1400",
+      "customerName": "????A",
+      "origin": "C",
+      "destination": "D",
+      "vehicleType": "van",
+      "distanceKm": 10,
+      "weightKg": 100,
+      "urgent": false,
+      "remark": "??2-v2??",
+      "baseFee": 3000,
+      "distanceFee": 5000,
+      "weightFee": 0,
+      "urgentFee": 0,
+      "totalFee": 7600,
+      "status": "draft",
+      "createdAt": "2026-06-20T14:15:09.9434614+08:00",
+      "pricingRuleId": "pr-eefdebce40e6",
+      "pricingRuleVersion": 1,
+      "pricingRuleSnapshot": {
+        "id": "pr-eefdebce40e6",
+        "customerName": "????A",
+        "vehicleBaseFees": [
+          {
+            "vehicleType": "van",
+            "baseFee": 3000
+          }
+        ],
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.95,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 1,
+        "remark": "???? v1"
+      },
+      "pricingBreakdown": [
+        {
+          "name": "基础费",
+          "amount": 3000,
+          "useCustomRule": true,
+          "ruleDescription": "客户专属价 ¥30.00"
+        },
+        {
+          "name": "里程费",
+          "amount": 5000,
+          "useCustomRule": true,
+          "ruleDescription": "专属里程单价 ¥5.00/公里"
+        },
+        {
+          "name": "超重费",
+          "amount": 0,
+          "useCustomRule": false
+        },
+        {
+          "name": "折扣调整",
+          "amount": -400,
+          "useCustomRule": true,
+          "ruleDescription": "全单折扣 9.5折，减免 ¥4.00"
+        }
+      ]
+    },
+    {
+      "id": "ord-889f392ada12",
+      "orderNo": "ORD-20260620-142029-2800",
+      "customerName": "????D",
+      "origin": "X",
+      "destination": "Y",
+      "vehicleType": "van",
+      "distanceKm": 10,
+      "weightKg": 100,
+      "urgent": false,
+      "remark": "",
+      "baseFee": 2800,
+      "distanceFee": 5000,
+      "weightFee": 0,
+      "urgentFee": 0,
+      "totalFee": 7410,
+      "status": "draft",
+      "createdAt": "2026-06-20T14:20:29.3915928+08:00",
+      "pricingRuleId": "pr-bbf901d0efa2",
+      "pricingRuleVersion": 1,
+      "pricingRuleSnapshot": {
+        "id": "pr-bbf901d0efa2",
+        "customerName": "????D",
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.95,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 1,
+        "remark": "v1-??500-??95?"
+      },
+      "pricingBreakdown": [
+        {
+          "name": "基础费",
+          "amount": 2800,
+          "useCustomRule": false
+        },
+        {
+          "name": "里程费",
+          "amount": 5000,
+          "useCustomRule": true,
+          "ruleDescription": "专属里程单价 ¥5.00/公里"
+        },
+        {
+          "name": "超重费",
+          "amount": 0,
+          "useCustomRule": false
+        },
+        {
+          "name": "折扣调整",
+          "amount": -390,
+          "useCustomRule": true,
+          "ruleDescription": "全单折扣 9.5折，减免 ¥3.90"
+        }
+      ]
+    },
+    {
+      "id": "ord-46d859bb731f",
+      "orderNo": "ORD-20260620-142449-7900",
+      "customerName": "????",
+      "origin": "X",
+      "destination": "Y",
+      "vehicleType": "van",
+      "distanceKm": 10,
+      "weightKg": 100,
+      "urgent": false,
+      "remark": "",
+      "baseFee": 2800,
+      "distanceFee": 4200,
+      "weightFee": 0,
+      "urgentFee": 0,
+      "totalFee": 7000,
+      "status": "draft",
+      "createdAt": "2026-06-20T14:24:49.2158679+08:00",
+      "pricingBreakdown": [
+        {
+          "name": "基础费",
+          "amount": 2800,
+          "useCustomRule": false
+        },
+        {
+          "name": "里程费",
+          "amount": 4200,
+          "useCustomRule": false
+        },
+        {
+          "name": "超重费",
+          "amount": 0,
+          "useCustomRule": false
+        }
+      ]
+    },
+    {
+      "id": "ord-f41fd2271317",
+      "orderNo": "ORD-20260620-142503-5300",
+      "customerName": "????E",
+      "origin": "X",
+      "destination": "Y",
+      "vehicleType": "van",
+      "distanceKm": 10,
+      "weightKg": 100,
+      "urgent": false,
+      "remark": "",
+      "baseFee": 2800,
+      "distanceFee": 4500,
+      "weightFee": 0,
+      "urgentFee": 0,
+      "totalFee": 6570,
+      "status": "draft",
+      "createdAt": "2026-06-20T14:25:03.4865953+08:00",
+      "pricingRuleId": "pr-3b32f6e9e55c",
       "pricingRuleVersion": 3,
+      "pricingRuleSnapshot": {
+        "id": "pr-3b32f6e9e55c",
+        "customerName": "????E",
+        "distanceUnitPrice": 450,
+        "discountFactor": 0.9,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 3,
+        "remark": "v3-test"
+      },
       "pricingBreakdown": [
         {
           "name": "基础费",
-          "amount": 2500,
-          "useCustomRule": true,
-          "ruleDescription": "客户专属价 ¥25.00"
+          "amount": 2800,
+          "useCustomRule": false
         },
         {
           "name": "里程费",
-          "amount": 3600,
+          "amount": 4500,
           "useCustomRule": true,
-          "ruleDescription": "专属里程单价 ¥3.60/公里"
+          "ruleDescription": "专属里程单价 ¥4.50/公里"
         },
         {
           "name": "超重费",
-          "amount": 400,
+          "amount": 0,
           "useCustomRule": false
         },
         {
           "name": "折扣调整",
-          "amount": -780,
+          "amount": -730,
           "useCustomRule": true,
-          "ruleDescription": "全单折扣 8.8折，减免 ¥7.80"
+          "ruleDescription": "全单折扣 9.0折，减免 ¥7.30"
         }
       ]
     },
     {
-      "id": "ord-2e094b9781f8",
-      "orderNo": "ORD-20260620-125825-5600",
-      "customerName": "????",
-      "origin": "??????",
-      "destination": "???",
+      "id": "ord-aac1b68d0e50",
+      "orderNo": "ORD-20260620-142544-0500",
+      "customerName": "????????",
+      "origin": "A",
+      "destination": "B",
       "vehicleType": "van",
       "distanceKm": 10,
-      "weightKg": 150,
+      "weightKg": 100,
       "urgent": false,
-      "remark": "????2",
-      "baseFee": 2500,
-      "distanceFee": 3600,
-      "weightFee": 400,
+      "remark": "",
+      "baseFee": 2800,
+      "distanceFee": 5000,
+      "weightFee": 0,
       "urgentFee": 0,
-      "totalFee": 5525,
+      "totalFee": 7410,
       "status": "draft",
-      "createdAt": "2026-06-20T12:58:25.2443656+08:00",
-      "pricingRuleId": "pr-f6bf8e205c98",
-      "pricingRuleVersion": 4,
+      "createdAt": "2026-06-20T14:25:44.2356205+08:00",
+      "pricingRuleId": "pr-e5eadb0491da",
+      "pricingRuleVersion": 1,
+      "pricingRuleSnapshot": {
+        "id": "pr-e5eadb0491da",
+        "customerName": "????????",
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.95,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 1,
+        "remark": "v1-??500-??95?"
+      },
       "pricingBreakdown": [
         {
           "name": "基础费",
-          "amount": 2500,
-          "useCustomRule": true,
-          "ruleDescription": "客户专属价 ¥25.00"
+          "amount": 2800,
+          "useCustomRule": false
         },
         {
           "name": "里程费",
-          "amount": 3600,
+          "amount": 5000,
           "useCustomRule": true,
-          "ruleDescription": "专属里程单价 ¥3.60/公里"
+          "ruleDescription": "专属里程单价 ¥5.00/公里"
         },
         {
           "name": "超重费",
-          "amount": 400,
+          "amount": 0,
           "useCustomRule": false
         },
         {
           "name": "折扣调整",
-          "amount": -975,
+          "amount": -390,
           "useCustomRule": true,
-          "ruleDescription": "全单折扣 8.5折，减免 ¥9.75"
+          "ruleDescription": "全单折扣 9.5折，减免 ¥3.90"
         }
       ]
     }
   ],
-  "settlements": [
-    {
-      "id": "set-c61423616ea8",
-      "settlementNo": "SET-20260620-125639-4000",
-      "orderId": "ord-07e59e8e4014",
-      "orderNo": "ORD-20260619-001",
-      "customerName": "星河便利店",
-      "receivableFee": 12288,
-      "status": "unpaid",
-      "createdAt": "2026-06-20T12:56:39.978324+08:00",
-      "remark": "??????"
-    }
-  ],
+  "settlements": [],
   "auditLogs": [
     {
-      "id": "log-c4490d929d48",
-      "orderId": "ord-07e59e8e4014",
+      "id": "log-281c215ee0da",
+      "orderId": "ord-2a879a68cd17",
       "action": "seed",
       "message": "初始化演示订单",
-      "createdAt": "2026-06-20T09:43:41.6388895+08:00"
+      "createdAt": "2026-06-20T11:00:38.3717249+08:00"
     },
     {
-      "id": "log-ac67d310710b",
-      "orderId": "ord-013b496c21d9",
+      "id": "log-8680b86a7cff",
+      "orderId": "ord-cb37604c4563",
       "action": "seed",
       "message": "初始化演示订单",
-      "createdAt": "2026-06-20T11:13:41.6388895+08:00"
+      "createdAt": "2026-06-20T12:30:38.3717249+08:00"
     },
     {
-      "id": "log-b1dea1027622",
-      "orderId": "ord-8df645d4d0f2",
+      "id": "log-bbe51d48fd6a",
+      "orderId": "ord-6cf87c691114",
+      "action": "create",
+      "message": "创建订单并完成自动计费",
+      "createdAt": "2026-06-20T14:01:08.538272+08:00"
+    },
+    {
+      "id": "log-9166d938b996",
+      "orderId": "ord-7ec3b87565f7",
       "action": "create",
       "message": "创建订单并完成自动计费（使用客户专属规则 v1）",
-      "createdAt": "2026-06-20T12:49:51.681472+08:00"
+      "createdAt": "2026-06-20T14:02:13.8951513+08:00"
     },
     {
-      "id": "log-ea1952f6f896",
-      "orderId": "ord-aa64ee517544",
+      "id": "log-1a994e814543",
+      "orderId": "ord-a8a71dfd813a",
       "action": "create",
-      "message": "创建订单并完成自动计费（使用客户专属规则 v2）",
-      "createdAt": "2026-06-20T12:50:50.0100198+08:00"
+      "message": "创建订单并完成自动计费（使用客户专属规则 v1）",
+      "createdAt": "2026-06-20T14:15:09.9345217+08:00"
     },
     {
-      "id": "log-8fa0d3e97ac9",
-      "orderId": "ord-a31b09ce26f5",
+      "id": "log-e61a548092a7",
+      "orderId": "ord-641899ab4499",
       "action": "create",
-      "message": "创建订单并完成自动计费（使用客户专属规则 v2）",
-      "createdAt": "2026-06-20T12:53:17.1197414+08:00"
+      "message": "创建订单并完成自动计费（使用客户专属规则 v1）",
+      "createdAt": "2026-06-20T14:15:09.9434614+08:00"
     },
     {
-      "id": "log-33805b205913",
-      "orderId": "ord-07e59e8e4014",
-      "action": "settle",
-      "message": "生成结算单 SET-20260620-125639-4000",
-      "createdAt": "2026-06-20T12:56:39.978324+08:00"
+      "id": "log-bd17db47a97a",
+      "orderId": "ord-889f392ada12",
+      "action": "create",
+      "message": "创建订单并完成自动计费（使用客户专属规则 v1）",
+      "createdAt": "2026-06-20T14:20:29.3915928+08:00"
     },
     {
-      "id": "log-00c583f88032",
-      "orderId": "ord-a720d69468e4",
+      "id": "log-42c41b05845a",
+      "orderId": "ord-46d859bb731f",
+      "action": "create",
+      "message": "创建订单并完成自动计费",
+      "createdAt": "2026-06-20T14:24:49.2158679+08:00"
+    },
+    {
+      "id": "log-d6494555580e",
+      "orderId": "ord-f41fd2271317",
       "action": "create",
       "message": "创建订单并完成自动计费（使用客户专属规则 v3）",
-      "createdAt": "2026-06-20T12:57:05.430013+08:00"
+      "createdAt": "2026-06-20T14:25:03.4865953+08:00"
     },
     {
-      "id": "log-cc23a6f34be9",
-      "orderId": "ord-2e094b9781f8",
+      "id": "log-431c88c6d080",
+      "orderId": "ord-aac1b68d0e50",
       "action": "create",
-      "message": "创建订单并完成自动计费（使用客户专属规则 v4）",
-      "createdAt": "2026-06-20T12:58:25.2443656+08:00"
+      "message": "创建订单并完成自动计费（使用客户专属规则 v1）",
+      "createdAt": "2026-06-20T14:25:44.2356205+08:00"
     }
   ],
   "customerPricingRules": [
     {
-      "id": "pr-f6bf8e205c98",
-      "customerName": "????",
+      "id": "pr-eefdebce40e6",
+      "customerName": "????A",
       "vehicleBaseFees": [
         {
           "vehicleType": "van",
-          "baseFee": 2500
-        },
-        {
-          "vehicleType": "truck",
-          "baseFee": 4200
+          "baseFee": 3000
         }
       ],
-      "distanceUnitPrice": 360,
-      "discountFactor": 0.85,
+      "distanceUnitPrice": 500,
+      "discountFactor": 0.95,
       "effectiveDate": "2026-06-01T00:00:00+08:00",
-      "version": 4,
+      "version": 1,
       "isActive": true,
-      "createdAt": "2026-06-20T12:49:29.1174027+08:00",
-      "updatedAt": "2026-06-20T12:57:42.700882+08:00",
+      "createdAt": "2026-06-20T14:13:27.4383905+08:00",
+      "updatedAt": "2026-06-20T14:13:27.4383905+08:00",
       "createdBy": "admin",
       "updatedBy": "admin",
-      "remark": "????,?????8.5?"
+      "remark": "???? v1"
+    },
+    {
+      "id": "pr-0f6beafc68cd",
+      "customerName": "????A",
+      "vehicleBaseFees": [
+        {
+          "vehicleType": "van",
+          "baseFee": 3000
+        }
+      ],
+      "distanceUnitPrice": 450,
+      "discountFactor": 0.9,
+      "effectiveDate": "2026-06-01T00:00:00+08:00",
+      "version": 3,
+      "isActive": true,
+      "createdAt": "2026-06-20T14:15:09.8798878+08:00",
+      "updatedAt": "2026-06-20T14:15:09.9459452+08:00",
+      "createdBy": "admin",
+      "updatedBy": "admin",
+      "remark": "?????? v3"
+    },
+    {
+      "id": "pr-bbf901d0efa2",
+      "customerName": "????D",
+      "distanceUnitPrice": 500,
+      "discountFactor": 0.95,
+      "effectiveDate": "2026-06-01T00:00:00+08:00",
+      "version": 1,
+      "isActive": true,
+      "createdAt": "2026-06-20T14:20:13.4843481+08:00",
+      "updatedAt": "2026-06-20T14:20:13.4843481+08:00",
+      "createdBy": "admin",
+      "updatedBy": "admin",
+      "remark": "v1-??500-??95?"
+    },
+    {
+      "id": "pr-3b32f6e9e55c",
+      "customerName": "????E",
+      "distanceUnitPrice": 450,
+      "discountFactor": 0.9,
+      "effectiveDate": "2026-06-01T00:00:00+08:00",
+      "version": 3,
+      "isActive": true,
+      "createdAt": "2026-06-20T14:24:27.1320776+08:00",
+      "updatedAt": "2026-06-20T14:24:31.1749438+08:00",
+      "createdBy": "admin",
+      "updatedBy": "admin",
+      "remark": "v3-test"
+    },
+    {
+      "id": "pr-e5eadb0491da",
+      "customerName": "????????",
+      "distanceUnitPrice": 450,
+      "discountFactor": 0.9,
+      "effectiveDate": "2026-06-01T00:00:00+08:00",
+      "version": 3,
+      "isActive": true,
+      "createdAt": "2026-06-20T14:25:44.1511885+08:00",
+      "updatedAt": "2026-06-20T14:25:44.2480381+08:00",
+      "createdBy": "admin",
+      "updatedBy": "admin",
+      "remark": "v3-??450-??9?"
     }
   ],
   "pricingRuleChangeLogs": [
     {
-      "id": "pcl-bbbbb8293b45",
-      "ruleId": "pr-f6bf8e205c98",
+      "id": "pcl-f2e69a22e5b3",
+      "ruleId": "pr-86afeca06730",
       "customerName": "????",
       "action": "create",
       "operator": "admin",
       "newRule": {
-        "id": "pr-f6bf8e205c98",
+        "id": "pr-86afeca06730",
         "customerName": "????",
         "vehicleBaseFees": [
           {
             "vehicleType": "van",
             "baseFee": 2500
-          },
-          {
-            "vehicleType": "truck",
-            "baseFee": 4200
           }
         ],
-        "distanceUnitPrice": 380,
+        "distanceUnitPrice": 400,
         "discountFactor": 0.9,
         "effectiveDate": "2026-06-01T00:00:00+08:00",
         "version": 1,
         "isActive": true,
-        "createdAt": "2026-06-20T12:49:29.1174027+08:00",
-        "updatedAt": "2026-06-20T12:49:29.1174027+08:00",
+        "createdAt": "2026-06-20T14:02:13.750125+08:00",
+        "updatedAt": "2026-06-20T14:02:13.750125+08:00",
         "createdBy": "admin",
         "updatedBy": "admin",
-        "remark": "???????"
+        "remark": "v1??:9?"
       },
       "changeSummary": "创建新规则",
-      "createdAt": "2026-06-20T12:49:29.1174027+08:00"
+      "createdAt": "2026-06-20T14:02:13.750125+08:00"
     },
     {
-      "id": "pcl-fe5922aec5a6",
-      "ruleId": "pr-f6bf8e205c98",
+      "id": "pcl-98b5bfe8004c",
+      "ruleId": "pr-86afeca06730",
       "customerName": "????",
       "action": "update",
       "operator": "admin",
       "oldRule": {
-        "id": "pr-f6bf8e205c98",
+        "id": "pr-86afeca06730",
         "customerName": "????",
         "vehicleBaseFees": [
           {
             "vehicleType": "van",
             "baseFee": 2500
-          },
-          {
-            "vehicleType": "truck",
-            "baseFee": 4200
           }
         ],
-        "distanceUnitPrice": 380,
+        "distanceUnitPrice": 400,
         "discountFactor": 0.9,
         "effectiveDate": "2026-06-01T00:00:00+08:00",
         "version": 1,
         "isActive": true,
-        "createdAt": "2026-06-20T12:49:29.1174027+08:00",
-        "updatedAt": "2026-06-20T12:49:29.1174027+08:00",
+        "createdAt": "2026-06-20T14:02:13.750125+08:00",
+        "updatedAt": "2026-06-20T14:02:13.750125+08:00",
         "createdBy": "admin",
         "updatedBy": "admin",
-        "remark": "???????"
+        "remark": "v1??:9?"
       },
       "newRule": {
-        "id": "pr-f6bf8e205c98",
+        "id": "pr-86afeca06730",
         "customerName": "????",
         "vehicleBaseFees": [
           {
             "vehicleType": "van",
             "baseFee": 2500
-          },
-          {
-            "vehicleType": "truck",
-            "baseFee": 4200
           }
         ],
-        "distanceUnitPrice": 380,
-        "discountFactor": 0.88,
-        "effectiveDate": "2026-06-01T00:00:00+08:00",
-        "version": 2,
-        "isActive": true,
-        "createdAt": "2026-06-20T12:49:29.1174027+08:00",
-        "updatedAt": "2026-06-20T12:50:15.0421941+08:00",
-        "createdBy": "admin",
-        "updatedBy": "admin",
-        "remark": "????,?????8.8?"
-      },
-      "changeSummary": "折扣系数已变更；备注已变更",
-      "createdAt": "2026-06-20T12:50:15.0421941+08:00"
-    },
-    {
-      "id": "pcl-590beb820fac",
-      "ruleId": "pr-f6bf8e205c98",
-      "customerName": "????",
-      "action": "update",
-      "operator": "admin",
-      "oldRule": {
-        "id": "pr-f6bf8e205c98",
-        "customerName": "????",
-        "vehicleBaseFees": [
-          {
-            "vehicleType": "van",
-            "baseFee": 2500
-          },
-          {
-            "vehicleType": "truck",
-            "baseFee": 4200
-          }
-        ],
-        "distanceUnitPrice": 380,
-        "discountFactor": 0.88,
-        "effectiveDate": "2026-06-01T00:00:00+08:00",
-        "version": 2,
-        "isActive": true,
-        "createdAt": "2026-06-20T12:49:29.1174027+08:00",
-        "updatedAt": "2026-06-20T12:50:15.0421941+08:00",
-        "createdBy": "admin",
-        "updatedBy": "admin",
-        "remark": "????,?????8.8?"
-      },
-      "newRule": {
-        "id": "pr-f6bf8e205c98",
-        "customerName": "????",
-        "vehicleBaseFees": [
-          {
-            "vehicleType": "van",
-            "baseFee": 2500
-          },
-          {
-            "vehicleType": "truck",
-            "baseFee": 4200
-          }
-        ],
-        "distanceUnitPrice": 360,
-        "discountFactor": 0.88,
-        "effectiveDate": "2026-06-01T00:00:00+08:00",
-        "version": 3,
-        "isActive": true,
-        "createdAt": "2026-06-20T12:49:29.1174027+08:00",
-        "updatedAt": "2026-06-20T12:53:35.6041894+08:00",
-        "createdBy": "admin",
-        "updatedBy": "admin",
-        "remark": "??????"
-      },
-      "changeSummary": "里程单价已变更；备注已变更",
-      "createdAt": "2026-06-20T12:53:35.6041894+08:00"
-    },
-    {
-      "id": "pcl-aae8da6d460b",
-      "ruleId": "pr-f6bf8e205c98",
-      "customerName": "????",
-      "action": "update",
-      "operator": "admin",
-      "oldRule": {
-        "id": "pr-f6bf8e205c98",
-        "customerName": "????",
-        "vehicleBaseFees": [
-          {
-            "vehicleType": "van",
-            "baseFee": 2500
-          },
-          {
-            "vehicleType": "truck",
-            "baseFee": 4200
-          }
-        ],
-        "distanceUnitPrice": 360,
-        "discountFactor": 0.88,
-        "effectiveDate": "2026-06-01T00:00:00+08:00",
-        "version": 3,
-        "isActive": true,
-        "createdAt": "2026-06-20T12:49:29.1174027+08:00",
-        "updatedAt": "2026-06-20T12:53:35.6041894+08:00",
-        "createdBy": "admin",
-        "updatedBy": "admin",
-        "remark": "??????"
-      },
-      "newRule": {
-        "id": "pr-f6bf8e205c98",
-        "customerName": "????",
-        "vehicleBaseFees": [
-          {
-            "vehicleType": "van",
-            "baseFee": 2500
-          },
-          {
-            "vehicleType": "truck",
-            "baseFee": 4200
-          }
-        ],
-        "distanceUnitPrice": 360,
+        "distanceUnitPrice": 400,
         "discountFactor": 0.85,
         "effectiveDate": "2026-06-01T00:00:00+08:00",
-        "version": 4,
+        "version": 2,
         "isActive": true,
-        "createdAt": "2026-06-20T12:49:29.1174027+08:00",
-        "updatedAt": "2026-06-20T12:57:42.700882+08:00",
+        "createdAt": "2026-06-20T14:02:13.750125+08:00",
+        "updatedAt": "2026-06-20T14:02:14.0665013+08:00",
         "createdBy": "admin",
         "updatedBy": "admin",
-        "remark": "????,?????8.5?"
+        "remark": "v2??:8.5?"
       },
       "changeSummary": "折扣系数已变更；备注已变更",
-      "createdAt": "2026-06-20T12:57:42.700882+08:00"
+      "createdAt": "2026-06-20T14:02:14.0665013+08:00"
+    },
+    {
+      "id": "pcl-dae98a6cf74e",
+      "ruleId": "pr-86afeca06730",
+      "customerName": "????",
+      "action": "delete",
+      "operator": "admin",
+      "oldRule": {
+        "id": "pr-86afeca06730",
+        "customerName": "????",
+        "vehicleBaseFees": [
+          {
+            "vehicleType": "van",
+            "baseFee": 2500
+          }
+        ],
+        "distanceUnitPrice": 400,
+        "discountFactor": 0.85,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 2,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:02:13.750125+08:00",
+        "updatedAt": "2026-06-20T14:02:14.0665013+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "v2??:8.5?"
+      },
+      "changeSummary": "删除规则",
+      "createdAt": "2026-06-20T14:02:59.726569+08:00"
+    },
+    {
+      "id": "pcl-40c4bb63e846",
+      "ruleId": "pr-eefdebce40e6",
+      "customerName": "????A",
+      "action": "create",
+      "operator": "admin",
+      "newRule": {
+        "id": "pr-eefdebce40e6",
+        "customerName": "????A",
+        "vehicleBaseFees": [
+          {
+            "vehicleType": "van",
+            "baseFee": 3000
+          }
+        ],
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.95,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 1,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:13:27.4383905+08:00",
+        "updatedAt": "2026-06-20T14:13:27.4383905+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "???? v1"
+      },
+      "changeSummary": "创建新规则",
+      "createdAt": "2026-06-20T14:13:27.4383905+08:00"
+    },
+    {
+      "id": "pcl-a07127d44eda",
+      "ruleId": "pr-0f6beafc68cd",
+      "customerName": "????A",
+      "action": "create",
+      "operator": "admin",
+      "newRule": {
+        "id": "pr-0f6beafc68cd",
+        "customerName": "????A",
+        "vehicleBaseFees": [
+          {
+            "vehicleType": "van",
+            "baseFee": 3000
+          }
+        ],
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.95,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 1,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:15:09.8798878+08:00",
+        "updatedAt": "2026-06-20T14:15:09.8798878+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "???? v1"
+      },
+      "changeSummary": "创建新规则",
+      "createdAt": "2026-06-20T14:15:09.8798878+08:00"
+    },
+    {
+      "id": "pcl-bee00e1bb1d9",
+      "ruleId": "pr-0f6beafc68cd",
+      "customerName": "????A",
+      "action": "update",
+      "operator": "admin",
+      "oldRule": {
+        "id": "pr-0f6beafc68cd",
+        "customerName": "????A",
+        "vehicleBaseFees": [
+          {
+            "vehicleType": "van",
+            "baseFee": 3000
+          }
+        ],
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.95,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 1,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:15:09.8798878+08:00",
+        "updatedAt": "2026-06-20T14:15:09.8798878+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "???? v1"
+      },
+      "newRule": {
+        "id": "pr-0f6beafc68cd",
+        "customerName": "????A",
+        "vehicleBaseFees": [
+          {
+            "vehicleType": "van",
+            "baseFee": 3000
+          }
+        ],
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.9,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 2,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:15:09.8798878+08:00",
+        "updatedAt": "2026-06-20T14:15:09.9409779+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "???? v2"
+      },
+      "changeSummary": "折扣系数已变更；备注已变更",
+      "createdAt": "2026-06-20T14:15:09.9409779+08:00"
+    },
+    {
+      "id": "pcl-3dfa3215d7b8",
+      "ruleId": "pr-0f6beafc68cd",
+      "customerName": "????A",
+      "action": "update",
+      "operator": "admin",
+      "oldRule": {
+        "id": "pr-0f6beafc68cd",
+        "customerName": "????A",
+        "vehicleBaseFees": [
+          {
+            "vehicleType": "van",
+            "baseFee": 3000
+          }
+        ],
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.9,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 2,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:15:09.8798878+08:00",
+        "updatedAt": "2026-06-20T14:15:09.9409779+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "???? v2"
+      },
+      "newRule": {
+        "id": "pr-0f6beafc68cd",
+        "customerName": "????A",
+        "vehicleBaseFees": [
+          {
+            "vehicleType": "van",
+            "baseFee": 3000
+          }
+        ],
+        "distanceUnitPrice": 450,
+        "discountFactor": 0.9,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 3,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:15:09.8798878+08:00",
+        "updatedAt": "2026-06-20T14:15:09.9459452+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "?????? v3"
+      },
+      "changeSummary": "里程单价已变更；备注已变更",
+      "createdAt": "2026-06-20T14:15:09.9459452+08:00"
+    },
+    {
+      "id": "pcl-ea2d854e8972",
+      "ruleId": "pr-bbf901d0efa2",
+      "customerName": "????D",
+      "action": "create",
+      "operator": "admin",
+      "newRule": {
+        "id": "pr-bbf901d0efa2",
+        "customerName": "????D",
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.95,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 1,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:20:13.4843481+08:00",
+        "updatedAt": "2026-06-20T14:20:13.4843481+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "v1-??500-??95?"
+      },
+      "changeSummary": "创建新规则",
+      "createdAt": "2026-06-20T14:20:13.4843481+08:00"
+    },
+    {
+      "id": "pcl-ae3d3260e8d3",
+      "ruleId": "pr-3b32f6e9e55c",
+      "customerName": "????E",
+      "action": "create",
+      "operator": "admin",
+      "newRule": {
+        "id": "pr-3b32f6e9e55c",
+        "customerName": "????E",
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.95,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 1,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:24:27.1320776+08:00",
+        "updatedAt": "2026-06-20T14:24:27.1320776+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "v1-test"
+      },
+      "changeSummary": "创建新规则",
+      "createdAt": "2026-06-20T14:24:27.1320776+08:00"
+    },
+    {
+      "id": "pcl-b0299421f607",
+      "ruleId": "pr-3b32f6e9e55c",
+      "customerName": "????E",
+      "action": "update",
+      "operator": "admin",
+      "oldRule": {
+        "id": "pr-3b32f6e9e55c",
+        "customerName": "????E",
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.95,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 1,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:24:27.1320776+08:00",
+        "updatedAt": "2026-06-20T14:24:27.1320776+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "v1-test"
+      },
+      "newRule": {
+        "id": "pr-3b32f6e9e55c",
+        "customerName": "????E",
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.9,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 2,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:24:27.1320776+08:00",
+        "updatedAt": "2026-06-20T14:24:29.1599659+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "v2-test"
+      },
+      "changeSummary": "折扣系数已变更；备注已变更",
+      "createdAt": "2026-06-20T14:24:29.1599659+08:00"
+    },
+    {
+      "id": "pcl-943b56fa2df2",
+      "ruleId": "pr-3b32f6e9e55c",
+      "customerName": "????E",
+      "action": "update",
+      "operator": "admin",
+      "oldRule": {
+        "id": "pr-3b32f6e9e55c",
+        "customerName": "????E",
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.9,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 2,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:24:27.1320776+08:00",
+        "updatedAt": "2026-06-20T14:24:29.1599659+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "v2-test"
+      },
+      "newRule": {
+        "id": "pr-3b32f6e9e55c",
+        "customerName": "????E",
+        "distanceUnitPrice": 450,
+        "discountFactor": 0.9,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 3,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:24:27.1320776+08:00",
+        "updatedAt": "2026-06-20T14:24:31.1749438+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "v3-test"
+      },
+      "changeSummary": "里程单价已变更；备注已变更",
+      "createdAt": "2026-06-20T14:24:31.1749438+08:00"
+    },
+    {
+      "id": "pcl-176094f42541",
+      "ruleId": "pr-e5eadb0491da",
+      "customerName": "????????",
+      "action": "create",
+      "operator": "admin",
+      "newRule": {
+        "id": "pr-e5eadb0491da",
+        "customerName": "????????",
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.95,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 1,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:25:44.1511885+08:00",
+        "updatedAt": "2026-06-20T14:25:44.1511885+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "v1-??500-??95?"
+      },
+      "changeSummary": "创建新规则",
+      "createdAt": "2026-06-20T14:25:44.1511885+08:00"
+    },
+    {
+      "id": "pcl-c049bdcf7607",
+      "ruleId": "pr-e5eadb0491da",
+      "customerName": "????????",
+      "action": "update",
+      "operator": "admin",
+      "oldRule": {
+        "id": "pr-e5eadb0491da",
+        "customerName": "????????",
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.95,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 1,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:25:44.1511885+08:00",
+        "updatedAt": "2026-06-20T14:25:44.1511885+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "v1-??500-??95?"
+      },
+      "newRule": {
+        "id": "pr-e5eadb0491da",
+        "customerName": "????????",
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.9,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 2,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:25:44.1511885+08:00",
+        "updatedAt": "2026-06-20T14:25:44.2440912+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "v2-??500-??9?"
+      },
+      "changeSummary": "折扣系数已变更；备注已变更",
+      "createdAt": "2026-06-20T14:25:44.2440912+08:00"
+    },
+    {
+      "id": "pcl-d81b2b988151",
+      "ruleId": "pr-e5eadb0491da",
+      "customerName": "????????",
+      "action": "update",
+      "operator": "admin",
+      "oldRule": {
+        "id": "pr-e5eadb0491da",
+        "customerName": "????????",
+        "distanceUnitPrice": 500,
+        "discountFactor": 0.9,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 2,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:25:44.1511885+08:00",
+        "updatedAt": "2026-06-20T14:25:44.2440912+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "v2-??500-??9?"
+      },
+      "newRule": {
+        "id": "pr-e5eadb0491da",
+        "customerName": "????????",
+        "distanceUnitPrice": 450,
+        "discountFactor": 0.9,
+        "effectiveDate": "2026-06-01T00:00:00+08:00",
+        "version": 3,
+        "isActive": true,
+        "createdAt": "2026-06-20T14:25:44.1511885+08:00",
+        "updatedAt": "2026-06-20T14:25:44.2480381+08:00",
+        "createdBy": "admin",
+        "updatedBy": "admin",
+        "remark": "v3-??450-??9?"
+      },
+      "changeSummary": "里程单价已变更；备注已变更",
+      "createdAt": "2026-06-20T14:25:44.2480381+08:00"
     }
   ],
   "globalPricingConfig": {
@@ -633,6 +1153,6 @@
     "weightUnitPrice": 8,
     "weightFreeThreshold": 100,
     "urgentRate": 0.18,
-    "updatedAt": "2026-06-20T12:43:41.6388895+08:00"
+    "updatedAt": "2026-06-20T14:00:38.3717249+08:00"
   }
 }

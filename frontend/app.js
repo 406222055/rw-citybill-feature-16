@@ -258,9 +258,15 @@ function renderPricingRules(rules, globalConfig) {
   }
 }
 
-function showOrderDetail(orderId) {
-  const order = globalState.orders.find((o) => o.id === orderId);
-  if (!order) return;
+async function showOrderDetail(orderId) {
+  let detail;
+  try {
+    detail = await request(`${api.orders}/${orderId}`);
+  } catch (e) {
+    alert("加载订单详情失败：" + e.message);
+    return;
+  }
+  const order = detail.order;
   globalState.currentOrderDetail = order;
 
   let breakdownHtml = "";
@@ -284,31 +290,63 @@ function showOrderDetail(orderId) {
   }
 
   let ruleInfoHtml = "";
-  if (order.pricingRuleId) {
-    const rule = globalState.pricingRules.find((r) => r.id === order.pricingRuleId);
-    if (rule) {
-      ruleInfoHtml = `
-        <div class="order-detail-section">
-          <h4>使用的计费规则</h4>
-          <div class="rule-detail">
-            <div class="row"><span class="label">规则类型：</span><span>客户专属规则 v${order.pricingRuleVersion}</span></div>
-            <div class="row"><span class="label">覆盖项：</span><span>${getRuleCoverageSummary(rule)}</span></div>
-            <div class="row"><span class="label">生效日期：</span><span>${fmtDate(rule.effectiveDate)} ~ ${rule.expiryDate ? fmtDate(rule.expiryDate) : "长期有效"}</span></div>
-            <div class="row"><span class="label">创建人：</span><span>${escapeHtml(rule.createdBy)}</span></div>
-          </div>
-        </div>
-      `;
-    } else {
-      ruleInfoHtml = `
-        <div class="order-detail-section">
-          <h4>使用的计费规则</h4>
-          <div class="rule-detail">
-            <div class="row"><span class="label">规则类型：</span><span>客户专属规则 v${order.pricingRuleVersion}</span></div>
-            <div class="row"><span class="label">说明：</span><span style="color: var(--amber);">该规则版本已被修改或删除，此为当时使用的版本快照</span></div>
-          </div>
-        </div>
-      `;
+  const appliedRule = detail.appliedPricingRule;
+  const latestRule = detail.latestPricingRule;
+  const statusBadgeClass =
+    detail.pricingRuleStatus === "current"
+      ? "pricing-badge custom"
+      : detail.pricingRuleStatus === "updated"
+      ? "pricing-badge custom"
+      : detail.pricingRuleStatus === "deleted"
+      ? "pricing-badge custom"
+      : "pricing-badge global";
+  const statusNoteClass =
+    detail.pricingRuleStatus === "current"
+      ? ""
+      : detail.pricingRuleStatus === "updated"
+      ? "color: var(--amber)"
+      : detail.pricingRuleStatus === "deleted"
+      ? "color: var(--danger)"
+      : "";
+
+  if (detail.pricingRuleStatus !== "global" && appliedRule) {
+    let versionNote = "";
+    if (detail.pricingRuleStatus === "updated") {
+      versionNote = `<div class="row"><span class="label">说明：</span><span style="${statusNoteClass}">此为订单创建时使用的 v${appliedRule.version} 版本规则，当前最新版本为 v${latestRule.version}</span></div>`;
+    } else if (detail.pricingRuleStatus === "deleted") {
+      versionNote = `<div class="row"><span class="label">说明：</span><span style="${statusNoteClass}">此为订单创建时使用的 v${appliedRule.version} 版本规则，该规则已被删除</span></div>`;
     }
+
+    ruleInfoHtml = `
+      <div class="order-detail-section">
+        <h4>使用的计费规则</h4>
+        <div class="rule-detail">
+          <div class="row">
+          <span class="label">规则类型：</span>
+          <span class="${statusBadgeClass}" style="margin-right: 8px;">${escapeHtml(detail.pricingRuleStatusText)}</span>
+        </div>
+          ${versionNote}
+          <div class="row"><span class="label">版本：</span><span>v${appliedRule.version}</span></div>
+          <div class="row"><span class="label">覆盖项：</span><span>${getRuleCoverageSummary(appliedRule)}</span></div>
+          <div class="row"><span class="label">生效日期：</span><span>${fmtDate(appliedRule.effectiveDate)} ~ ${appliedRule.expiryDate ? fmtDate(appliedRule.expiryDate) : "长期有效"}</span></div>
+          ${
+            appliedRule.remark
+              ? `<div class="row"><span class="label">备注：</span><span>${escapeHtml(appliedRule.remark)}</span></div>`
+              : ""
+          }
+        </div>
+      </div>
+    `;
+  } else if (detail.pricingRuleStatus !== "global") {
+    ruleInfoHtml = `
+      <div class="order-detail-section">
+        <h4>使用的计费规则</h4>
+        <div class="rule-detail">
+          <div class="row"><span class="label">规则类型：</span><span>客户专属规则 v${order.pricingRuleVersion}</span></div>
+          <div class="row"><span class="label">说明：</span><span style="color: var(--amber);">该规则版本快照无法恢复，仅保留版本号记录</span></div>
+        </div>
+      </div>
+    `;
   } else {
     ruleInfoHtml = `
       <div class="order-detail-section">

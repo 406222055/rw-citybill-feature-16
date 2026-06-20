@@ -28,7 +28,7 @@ rw-citybill/
 
 ```powershell
 cd D:\project\rw-citybill\backend
-go build -o backend.exe .
+go build -ldflags='-H windowsgui' -o backend.exe .
 .\backend.exe
 ```
 
